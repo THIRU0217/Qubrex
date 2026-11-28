@@ -74,8 +74,7 @@ take up to 24 hours to become available.
 
 - `https://qubrex.in` and `https://www.qubrex.in` open the home page.
 - A course page opens directly and survives a refresh.
-- **Send via WhatsApp** opens a chat to 9150232601 with the details filled in.
-- **Send via Email** opens a draft to qubrexedu@gmail.com.
+- **Submit Enquiry** shows a reference number, and the email arrives in both inboxes.
 
 ## 7. Email for info@qubrex.in (separate from the website)
 
@@ -93,12 +92,31 @@ For the India region these are normally:
 
 Use the values from your Zoho console if they differ.
 
-## How enquiries work now
+## How enquiries work
 
-The visitor sends the enquiry from their own WhatsApp or email app. The website
-stores nothing, assigns no reference number and updates no Excel sheet.
-`server.ts` and `backend-springboot/` remain in the project but are not used by
-the published site.
+The form posts to a Google Apps Script web app (`apps-script/Code.gs`). It
+validates the enquiry, assigns a reference number, adds a row to the **Qubrex
+Enquiries** Google Sheet and emails `qubrexedu@gmail.com` and `info@qubrex.in`
+with an Excel copy attached. Failed emails are retried hourly. `server.ts` and
+`backend-springboot/` are not used by the published site.
+
+### Set up the script (once)
+
+1. Sign in to Google as `qubrexedu@gmail.com` and open <https://script.google.com>.
+2. **New project**, name it `Qubrex Enquiries`.
+3. Replace everything in `Code.gs` with the contents of `apps-script/Code.gs`; save.
+4. Choose the function **setup** in the toolbar, click **Run**, and allow the
+   permissions. On the "Google hasn't verified this app" screen choose
+   **Advanced** > **Go to Qubrex Enquiries**.
+5. **Deploy** > **New deployment** > type **Web app**. Execute as: **Me**.
+   Who has access: **Anyone**. Click **Deploy**.
+6. Copy the web app URL (ends in `/exec`) into `ENQUIRY_ENDPOINT` in
+   `src/components/EnquiryForm.tsx`, then commit and push.
+
+After editing the script later: **Deploy** > **Manage deployments** > edit >
+Version: **New version**. This keeps the same URL.
+
+A free Google account can email about 100 recipients a day. Each enquiry uses two.
 
 ## Local commands
 

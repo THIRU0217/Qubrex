@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Enquiry records contain personal data. Never commit them.
+/data/
+backend-springboot/data/
+
+# Build output and local IDE settings
+backend-springboot/target/
+nbproject/private/

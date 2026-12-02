@@ -13,19 +13,14 @@ import CourseImage from '../components/CourseImage';
 import EnquiryForm from '../components/EnquiryForm';
 import TechStackStrip from '../components/TechStackStrip';
 import CompaniesSection from '../components/CompaniesSection';
-import { applySeoMetadata } from '../utils/seo';
+import { applySeoMetadata, HOME_SEO } from '../utils/seo';
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | CourseCategory>('All');
   const location = useLocation();
 
   useEffect(() => {
-    applySeoMetadata({
-      title: 'Qubrex — Beyond Learning Into Careers | Tech, Design & Embedded Academy',
-      description:
-        'Master AI + Python/Java/MERN Full Stack, Data Engineering, Power BI, Oracle, Software Testing & QA, GenAI, Cloud & DevOps, UI/UX Design, Digital Marketing with AI, and Embedded IoT at Qubrex. All cohorts ₹36,000.',
-      course: null,
-    });
+    applySeoMetadata(HOME_SEO);
   }, []);
 
   useEffect(() => {
@@ -65,7 +60,7 @@ export default function HomePage() {
               </p>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.09]">
-                Industry-ready programs built for real engineering, design, and growth careers.
+                Industry-ready tech, design and embedded career programs in Puducherry.
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">

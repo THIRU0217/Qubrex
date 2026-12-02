@@ -14,7 +14,7 @@ import { getCourseBySlug, getRelatedCourses } from '../data/courses';
 import CourseCard from '../components/CourseCard';
 import CourseImage from '../components/CourseImage';
 import EnquiryForm from '../components/EnquiryForm';
-import { applySeoMetadata } from '../utils/seo';
+import { applySeoMetadata, getCourseSeo } from '../utils/seo';
 
 export default function CourseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -26,11 +26,7 @@ export default function CourseDetailPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (course) {
-      applySeoMetadata({
-        title: course.seoTitle,
-        description: course.seoDescription,
-        course,
-      });
+      applySeoMetadata(getCourseSeo(course));
 
       const initialOpen: Record<string, boolean> = {};
       course.curriculum.forEach((mod) => {
@@ -42,6 +38,7 @@ export default function CourseDetailPage() {
         title: 'Program Not Found | Qubrex',
         description: 'Explore all 15 career-focused programs at Qubrex.',
         course: null,
+        robots: 'noindex',
       });
     }
   }, [course]);

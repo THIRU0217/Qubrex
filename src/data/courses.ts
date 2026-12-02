@@ -41,13 +41,13 @@ export interface Course {
   seoDescription: string;
 }
 
-export const HERO_IMAGE = '/src/assets/images/qubrex_hero_studio_1795167968294.jpg';
+export const HERO_IMAGE = '/images/courses/qubrex_hero_studio_1795167968294.jpg';
 
 export const CATEGORY_IMAGES: Record<CourseCategory, string> = {
-  'IT & Core': '/src/assets/images/track_it_core_1795167967167.jpg',
-  Design: '/src/assets/images/track_design_1795167967273.jpg',
-  Marketing: '/src/assets/images/track_marketing_1795167969884.jpg',
-  Embedded: '/src/assets/images/track_embedded_1795167968890.jpg',
+  'IT & Core': '/images/courses/track_it_core_1795167967167.jpg',
+  Design: '/images/courses/track_design_1795167967273.jpg',
+  Marketing: '/images/courses/track_marketing_1795167969884.jpg',
+  Embedded: '/images/courses/track_embedded_1795167968890.jpg',
 };
 
 export const COURSE_CATEGORIES: ('All' | CourseCategory)[] = [
@@ -79,7 +79,7 @@ export const COURSES: Course[] = [
       'Working IT professionals transitioning from support or QA into full-stack engineering',
       'Self-taught developers seeking production architecture, code reviews, and deployment discipline',
     ],
-    image: '/src/assets/images/course_full_stack_1795172782475.jpg',
+    image: '/images/courses/course_full_stack_1795172782475.jpg',
     imageAlt: 'Full-stack software engineering desk with React, TypeScript, and database schema diagram',
     curriculum: [
       {
@@ -185,9 +185,9 @@ export const COURSES: Course[] = [
         'Dedicated mock technical interviews covering system design and live coding',
       ],
     },
-    seoTitle: 'Full Stack Development (MERN + Next.js + AI) Course | Qubrex',
+    seoTitle: 'Full Stack Development (MERN + Next.js) Course | Qubrex',
     seoDescription:
-      '6-month mentor-led Full Stack Development course covering MERN, Next.js, TypeScript, and AI integration at ₹36,000. Build 3 production projects at Qubrex.',
+      '6-month mentor-led Full Stack Development course covering MERN, Next.js, TypeScript and AI integration. Build 3 production projects for ₹36,000.',
   },
   {
     slug: 'data-science-and-generative-ai',
@@ -315,9 +315,9 @@ export const COURSES: Course[] = [
         'Mock case-study rounds modeled on product company hiring loops',
       ],
     },
-    seoTitle: 'Data Science & Generative AI Course (6 Months) | Qubrex',
+    seoTitle: 'Data Science & Generative AI Course | Qubrex',
     seoDescription:
-      'Learn Python, SQL, Machine Learning, PyTorch, RAG, and Generative AI in 6 months at Qubrex for ₹36,000. Build deployed AI & ML systems.',
+      '6-month Data Science & Generative AI course covering Python, SQL, machine learning, PyTorch and RAG. Build and deploy AI systems for ₹36,000.',
   },
   {
     slug: 'cloud-computing-and-devops',
@@ -339,7 +339,7 @@ export const COURSES: Course[] = [
       'Backend and full-stack developers aiming to own production infrastructure and CI/CD',
       'Engineering graduates targeting DevOps, Platform Engineering, and Cloud Support paths',
     ],
-    image: '/src/assets/images/course_cloud_devops_1795172781979.jpg',
+    image: '/images/courses/course_cloud_devops_1795172781979.jpg',
     imageAlt: 'Cloud infrastructure and DevOps workstation showing Kubernetes topology and CI/CD pipeline',
     curriculum: [
       {
@@ -445,9 +445,9 @@ export const COURSES: Course[] = [
         'Simulated production outage debugging sessions with senior SRE mentors',
       ],
     },
-    seoTitle: 'Cloud Computing & DevOps Course (AWS, Terraform, K8s) | Qubrex',
+    seoTitle: 'Cloud Computing & DevOps (AWS, K8s) Course | Qubrex',
     seoDescription:
-      '5-month Cloud Computing & DevOps program at Qubrex covering AWS, Linux, Docker, Kubernetes, Terraform, and CI/CD for ₹36,000.',
+      '5-month Cloud Computing & DevOps course covering AWS, Linux, Docker, Kubernetes, Terraform and CI/CD pipelines with mentor-led labs for ₹36,000.',
   },
   {
     slug: 'cybersecurity-and-ethical-hacking',
@@ -469,7 +469,7 @@ export const COURSES: Course[] = [
       'Network and system administrators moving into information security',
       'Software developers looking to build deep offensive and defensive AppSec expertise',
     ],
-    image: '/src/assets/images/course_cybersecurity_1795172782350.jpg',
+    image: '/images/courses/course_cybersecurity_1795172782350.jpg',
     imageAlt: 'Cybersecurity auditing workstation displaying packet inspection and vulnerability matrix',
     curriculum: [
       {
@@ -575,9 +575,9 @@ export const COURSES: Course[] = [
         'Scenario-based technical interviews led by practicing security engineers',
       ],
     },
-    seoTitle: 'Cybersecurity & Ethical Hacking Course (5 Months) | Qubrex',
+    seoTitle: 'Cybersecurity & Ethical Hacking Course | Qubrex',
     seoDescription:
-      'Master network security, VAPT, OWASP web/API hacking, and SIEM operations in 5 months at Qubrex for ₹36,000.',
+      '5-month Cybersecurity & Ethical Hacking course covering network security, VAPT, OWASP web and API testing and SIEM operations at Qubrex for ₹36,000.',
   },
   {
     slug: 'agentic-ai-and-llm-engineering',
@@ -599,7 +599,7 @@ export const COURSES: Course[] = [
       'Data scientists and ML engineers transitioning into production LLM & agent systems',
       'Technical founders and tech leads shipping reliable enterprise AI automation',
     ],
-    image: '/src/assets/images/course_agentic_ai_1795172782391.jpg',
+    image: '/images/courses/course_agentic_ai_1795172782391.jpg',
     imageAlt: 'AI engineer workstation displaying multi-agent workflow orchestration and tool-calling graph',
     curriculum: [
       {
@@ -694,9 +694,9 @@ export const COURSES: Course[] = [
         'Direct mentorship from engineers shipping production LLM workflows',
       ],
     },
-    seoTitle: 'Agentic AI & LLM Engineering Course (4 Months) | Qubrex',
+    seoTitle: 'Agentic AI & LLM Engineering Course | Qubrex',
     seoDescription:
-      'Build multi-agent AI systems, RAG pipelines, MCP servers, and LLM evals in 4 months at Qubrex for ₹36,000.',
+      '4-month Agentic AI & LLM Engineering course on multi-agent systems, RAG pipelines, MCP servers and LLM evaluation, led by mentors, for ₹36,000.',
   },
   {
     slug: 'ai-python-fullstack-development',
@@ -718,7 +718,7 @@ export const COURSES: Course[] = [
       'Data analysts and Python scripters transitioning into full-stack AI product engineering',
       'Engineers building SaaS platforms powered by FastAPI and LLM APIs',
     ],
-    image: '/src/assets/images/course_ai_python_fullstack_1795173058506.jpg',
+    image: '/images/courses/course_ai_python_fullstack_1795173058506.jpg',
     imageAlt: 'AI and Python full-stack developer desk showing FastAPI backend code, React dashboard, and LLM streaming',
     curriculum: [
       {
@@ -824,9 +824,9 @@ export const COURSES: Course[] = [
         'Deployed pgvector + LLM repositories reviewed by senior engineers',
       ],
     },
-    seoTitle: 'AI + Python Fullstack Development Course (6 Months) | Qubrex',
+    seoTitle: 'AI + Python Fullstack Development Course | Qubrex',
     seoDescription:
-      '6-month AI + Python Fullstack Development course at Qubrex covering Python, FastAPI, Django, React, PostgreSQL, and LLM integration for ₹36,000.',
+      '6-month AI + Python Fullstack Development course covering Python, FastAPI, Django, React, PostgreSQL and LLM integration at Qubrex for ₹36,000.',
   },
   {
     slug: 'ai-java-fullstack-development',
@@ -848,7 +848,7 @@ export const COURSES: Course[] = [
       'Java learners ready to move beyond console programs into Spring Boot microservices & AI',
       'Developers aiming for stable, high-scale fintech, e-commerce, and SaaS engineering teams',
     ],
-    image: '/src/assets/images/course_ai_java_fullstack_1795173057436.jpg',
+    image: '/images/courses/course_ai_java_fullstack_1795173057436.jpg',
     imageAlt: 'Enterprise Java and AI full-stack workstation displaying Spring Boot microservices and web dashboard',
     curriculum: [
       {
@@ -954,9 +954,9 @@ export const COURSES: Course[] = [
         'Targeted prep for enterprise product and banking/fintech Java hiring loops',
       ],
     },
-    seoTitle: 'AI + Java Fullstack Development Course (6 Months) | Qubrex',
+    seoTitle: 'AI + Java Fullstack Development Course | Qubrex',
     seoDescription:
-      '6-month AI + Java Fullstack Development course at Qubrex covering Core Java, Spring Boot, Spring AI, Hibernate, React, and Microservices for ₹36,000.',
+      '6-month AI + Java Fullstack Development course covering Core Java, Spring Boot, Spring AI, Hibernate, React and microservices at Qubrex for ₹36,000.',
   },
   {
     slug: 'data-engineering',
@@ -978,7 +978,7 @@ export const COURSES: Course[] = [
       'Python and backend developers transitioning into big data and lakehouse platforms',
       'IT professionals looking to architect modern ETL/ELT pipelines on cloud infrastructure',
     ],
-    image: '/src/assets/images/course_data_engineering_1795173077857.jpg',
+    image: '/images/courses/course_data_engineering_1795173077857.jpg',
     imageAlt: 'Data engineering workstation showing ETL pipeline DAGs, PySpark batch flow, and SQL warehouse queries',
     curriculum: [
       {
@@ -1084,9 +1084,9 @@ export const COURSES: Course[] = [
         'Scenario-driven SQL, PySpark, and pipeline design interview preparation',
       ],
     },
-    seoTitle: 'Data Engineering Course (Spark, Airflow, Kafka, dbt) | Qubrex',
+    seoTitle: 'Data Engineering (Spark, Airflow, Kafka) Course | Qubrex',
     seoDescription:
-      '5-month Data Engineering course at Qubrex covering Python, SQL, PySpark, Airflow, Kafka, dbt, and Snowflake for ₹36,000.',
+      '5-month Data Engineering course covering Python, SQL, PySpark, Airflow, Kafka, dbt and Snowflake with mentor-led pipeline projects for ₹36,000.',
   },
   {
     slug: 'power-bi',
@@ -1108,7 +1108,7 @@ export const COURSES: Course[] = [
       'Excel analysts upgrading into automated, scalable Power BI reporting ecosystems',
       'Operations and finance professionals delivering executive KPI tracking',
     ],
-    image: '/src/assets/images/course_power_bi_1795173058723.jpg',
+    image: '/images/courses/course_power_bi_1795173058723.jpg',
     imageAlt: 'Power BI analytics workspace displaying executive KPI dashboard and star-schema data model',
     curriculum: [
       {
@@ -1199,9 +1199,9 @@ export const COURSES: Course[] = [
         'Practical alignment with Microsoft PL-300 Data Analyst skill domains',
       ],
     },
-    seoTitle: 'Power BI Course (3 Months · DAX, Modeling & Dashboards) | Qubrex',
+    seoTitle: 'Power BI (DAX & Dashboards) Course | Qubrex',
     seoDescription:
-      '3-month Power BI course at Qubrex covering SQL, Power Query M, star-schema modeling, advanced DAX, and executive dashboards for ₹36,000.',
+      '3-month Power BI course covering SQL, Power Query M, star-schema modeling, advanced DAX and executive dashboards, mentor-led at Qubrex for ₹36,000.',
   },
   {
     slug: 'oracle',
@@ -1223,7 +1223,7 @@ export const COURSES: Course[] = [
       'SQL developers looking to master PL/SQL programming and query performance tuning',
       'System support engineers transitioning into Oracle Database Administrator (DBA) tracks',
     ],
-    image: '/src/assets/images/course_oracle_db_1795173059908.jpg',
+    image: '/images/courses/course_oracle_db_1795173059908.jpg',
     imageAlt: 'Oracle database engineering workstation displaying ER schema diagram, SQL execution plan, and tablespace metrics',
     curriculum: [
       {
@@ -1314,9 +1314,9 @@ export const COURSES: Course[] = [
         'Targeted interview preparation for enterprise banking, consulting, and ERP teams',
       ],
     },
-    seoTitle: 'Oracle SQL, PL/SQL & DBA Course (4 Months) | Qubrex',
+    seoTitle: 'Oracle SQL, PL/SQL & DBA Course | Qubrex',
     seoDescription:
-      '4-month Oracle training at Qubrex covering Oracle SQL, PL/SQL, performance tuning, CDB/PDB architecture, and RMAN backup & recovery for ₹36,000.',
+      '4-month Oracle SQL, PL/SQL & DBA course covering performance tuning, CDB/PDB architecture and RMAN backup and recovery at Qubrex for ₹36,000.',
   },
   {
     slug: 'software-testing-and-qa-automation',
@@ -1338,7 +1338,7 @@ export const COURSES: Course[] = [
       'Manual testers transitioning into Selenium, Playwright, and API test automation',
       'Engineers aiming to own quality gates and automated regression suites in agile teams',
     ],
-    image: '/src/assets/images/course_software_testing_1795174898503.jpg',
+    image: '/images/courses/course_software_testing_1795174898503.jpg',
     imageAlt: 'Software QA automation workstation showing Playwright and Selenium test pass matrix and API assertions',
     curriculum: [
       {
@@ -1433,9 +1433,9 @@ export const COURSES: Course[] = [
         'CI-connected GitHub automation repositories ready for live hiring demos',
       ],
     },
-    seoTitle: 'Software Testing & QA Automation Course (4 Months) | Qubrex',
+    seoTitle: 'Software Testing & QA Automation Course | Qubrex',
     seoDescription:
-      '4-month Software Testing & QA Automation course at Qubrex covering Manual QA, Selenium, Playwright, Postman API testing, JMeter, and CI/CD for ₹36,000.',
+      '4-month Software Testing & QA Automation course covering manual QA, Selenium, Playwright, Postman, JMeter and CI/CD tools at Qubrex for ₹36,000.',
   },
   {
     slug: 'ui-ux-product-design',
@@ -1559,9 +1559,9 @@ export const COURSES: Course[] = [
         'Simulated whiteboard challenges and portfolio critique sessions',
       ],
     },
-    seoTitle: 'UI/UX Product Design Course (5 Months) | Qubrex',
+    seoTitle: 'UI/UX Product Design Course | Qubrex',
     seoDescription:
-      'Become a job-ready UI/UX Product Designer in 5 months at Qubrex. Master user research, Figma design systems, prototyping, and portfolios for ₹36,000.',
+      '5-month UI/UX Product Design course covering user research, Figma design systems, prototyping and portfolio building, at Qubrex for ₹36,000.',
   },
   {
     slug: 'graphic-design-and-visual-communication',
@@ -1583,7 +1583,7 @@ export const COURSES: Course[] = [
       'Social media creators and marketers wanting formal typography and layout mastery',
       'Freelancers aiming to deliver complete, agency-grade brand identity packages',
     ],
-    image: '/src/assets/images/course_graphic_design_1795172782410.jpg',
+    image: '/images/courses/course_graphic_design_1795172782410.jpg',
     imageAlt: 'Graphic design studio desk with typography specimen, Pantone swatches, packaging prototype, and vector logo grid',
     curriculum: [
       {
@@ -1673,9 +1673,9 @@ export const COURSES: Course[] = [
         'Commercial workflow readiness from client brief to print-vendor handoff',
       ],
     },
-    seoTitle: 'Graphic Design & Visual Communication Course (4 Months) | Qubrex',
+    seoTitle: 'Graphic Design & Visual Communication Course | Qubrex',
     seoDescription:
-      '4-month Graphic Design course at Qubrex covering Illustrator, Photoshop, InDesign, brand identity, typography, and packaging for ₹36,000.',
+      '4-month Graphic Design & Visual Communication course covering Illustrator, Photoshop, InDesign, branding, typography and packaging for ₹36,000.',
   },
   {
     slug: 'digital-marketing-with-ai-tools',
@@ -1789,9 +1789,9 @@ export const COURSES: Course[] = [
         'Portfolio of audited campaigns and live reporting dashboards',
       ],
     },
-    seoTitle: 'Digital Marketing with AI Tools Course (4 Months) | Qubrex',
+    seoTitle: 'Digital Marketing with AI Tools Course | Qubrex',
     seoDescription:
-      'Learn SEO, GA4, CRM automation, content systems, and AI marketing tools in 4 months at Qubrex for ₹36,000.',
+      '4-month Digital Marketing with AI Tools course covering SEO, GA4, CRM automation, content systems and live campaign work at Qubrex for ₹36,000.',
   },
   {
     slug: 'embedded-systems-and-iot',
@@ -1917,9 +1917,9 @@ export const COURSES: Course[] = [
         'Deep preparation for core semiconductor and IoT product interviews',
       ],
     },
-    seoTitle: 'Embedded Systems & IoT Course (5 Months) | Qubrex',
+    seoTitle: 'Embedded Systems & IoT Course | Qubrex',
     seoDescription:
-      '5-month hands-on Embedded Systems & IoT course covering Embedded C, STM32, ESP32, FreeRTOS, and MQTT cloud pipelines for ₹36,000 at Qubrex.',
+      '5-month Embedded Systems & IoT course covering Embedded C, STM32, ESP32, FreeRTOS and MQTT cloud pipelines in hardware labs at Qubrex for ₹36,000.',
   },
 ];
 

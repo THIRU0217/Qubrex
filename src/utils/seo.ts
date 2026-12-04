@@ -77,7 +77,7 @@ export function getCourseJsonLd(course: Course) {
     },
     hasCourseInstance: {
       '@type': 'CourseInstance',
-      courseMode: 'online',
+      courseMode: ['online', 'onsite'],
       courseWorkload: course.duration,
     },
   };

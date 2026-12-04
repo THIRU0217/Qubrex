@@ -13,6 +13,7 @@ export default function ServiceAreas() {
           <p className="text-base text-slate-600 leading-relaxed">
             Qubrex welcomes students, graduates and working professionals from Puducherry,
             Cuddalore, Villupuram, Chidambaram and the surrounding region within about 300 km.
+            Learn online or attend classes in person in Puducherry.
           </p>
         </div>
         <ul className="mt-8 flex flex-wrap gap-3" aria-label="Towns we serve">

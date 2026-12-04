@@ -43,6 +43,9 @@ export default function Footer() {
                 </a>
               </p>
               <p className="text-slate-500">Puducherry · Mon–Sat, 9:30 AM – 8:00 PM IST</p>
+              <p className="text-slate-500">
+                Serving Puducherry, Cuddalore, Villupuram, Chidambaram and nearby towns.
+              </p>
             </div>
           </div>
 

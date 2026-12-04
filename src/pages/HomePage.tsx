@@ -12,6 +12,7 @@ import CourseCard from '../components/CourseCard';
 import CourseImage from '../components/CourseImage';
 import EnquiryForm from '../components/EnquiryForm';
 import TechStackStrip from '../components/TechStackStrip';
+import ServiceAreas from '../components/ServiceAreas';
 import CompaniesSection from '../components/CompaniesSection';
 import { applySeoMetadata, HOME_SEO } from '../utils/seo';
 
@@ -60,7 +61,7 @@ export default function HomePage() {
               </p>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.09]">
-                Industry-ready tech, design and embedded career programs in Puducherry.
+                Industry-ready tech, design and embedded career programs in Puducherry and nearby towns.
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
@@ -143,6 +144,9 @@ export default function HomePage() {
 
       {/* Compact Moveable Tech Stacks Strip */}
       <TechStackStrip />
+
+      {/* Service areas for local SEO */}
+      <ServiceAreas />
 
       {/* Filtered Courses Grid */}
       <section id="programs" className="py-20 sm:py-24 bg-slate-50/70 scroll-mt-16">

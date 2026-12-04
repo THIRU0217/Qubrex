@@ -1,27 +1,27 @@
 import type { Course } from '../data/courses';
 
-const SITE_URL = 'https://qubrex.in';
-const DEFAULT_IMAGE_URL = `${SITE_URL}/assets/aistudio/qubrex_logo_transparent_4k_3de58349.png`;
+export const SITE_URL = 'https://qubrex.in';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/aistudio/qubrex_logo_transparent_4k_3de58349.png`;
 
 export interface SeoOptions {
   title: string;
   description: string;
   course?: Course | null;
   imageUrl?: string;
-  robots?: 'noindex';
+  robots?: 'index' | 'noindex';
 }
 
 // The page settings live here so that the browser and the build-time prerender
 // (src/entry-server.tsx) always write the same tags.
 export const HOME_SEO: SeoOptions = {
-  title: 'Qubrex | Tech, Design & Embedded Courses in Puducherry',
+  title: 'Qubrex | Career Courses in Puducherry & Nearby Towns',
   description:
-    'Cohort-based career courses in AI, full stack, Power BI, data engineering, UI/UX, digital marketing and embedded IoT in Puducherry. ₹36,000 per cohort.',
+    'Career courses in AI, full stack, Power BI, UI/UX, digital marketing and embedded IoT for Puducherry, Cuddalore, Villupuram and Chidambaram. ₹36,000 per cohort.',
 };
 
 export const NOT_FOUND_SEO: SeoOptions = {
   title: 'Page Not Found | Qubrex',
-  description: 'The page you requested could not be found. Explore career programs at Qubrex.',
+  description: 'This page does not exist. Browse Qubrex career courses in Puducherry and nearby towns.',
   robots: 'noindex',
 };
 
@@ -43,7 +43,7 @@ export function getMetaTags(
   options: SeoOptions,
   canonicalUrl: string,
 ): [attr: 'name' | 'property', key: string, content: string][] {
-  const imageUrl = options.imageUrl ?? DEFAULT_IMAGE_URL;
+  const imageUrl = options.imageUrl ?? DEFAULT_OG_IMAGE;
   return [
     ['name', 'description', options.description],
     ['name', 'robots', options.robots === 'noindex' ? 'noindex, follow' : 'index, follow'],
@@ -67,6 +67,7 @@ export function getCourseJsonLd(course: Course) {
       '@type': 'EducationalOrganization',
       name: 'Qubrex',
       slogan: 'Beyond Learning Into Careers',
+      url: `${SITE_URL}/`,
     },
     offers: {
       '@type': 'Offer',

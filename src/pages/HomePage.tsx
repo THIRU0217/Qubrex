@@ -13,6 +13,7 @@ import {
   Mail,
   MapPin,
   MessagesSquare,
+  MonitorSmartphone,
   PhoneCall,
   Users,
 } from 'lucide-react';
@@ -88,12 +89,18 @@ export default function HomePage() {
 
             <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-20 sm:pb-32">
               <div className="max-w-3xl space-y-6">
-                <p className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur">
-                  Beyond Learning Into Careers
-                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  <p className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur">
+                    Beyond Learning Into Careers
+                  </p>
+                  <p className="inline-flex items-center gap-2 rounded-full bg-[#016FEA] px-4 py-1.5 text-sm font-semibold text-white">
+                    <MonitorSmartphone className="w-4 h-4" aria-hidden="true" />
+                    Online & Offline Classes Available
+                  </p>
+                </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight text-white leading-[1.08]">
-                  Industry-ready tech, design and embedded career programs in Puducherry and nearby towns.
+                  Industry-ready tech, design and embedded career programs in Puducherry.
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">

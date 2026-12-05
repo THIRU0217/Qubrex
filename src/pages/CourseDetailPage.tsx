@@ -101,6 +101,9 @@ export default function CourseDetailPage() {
                 <span className="tabular-nums">{course.duration}</span>
                 <span aria-hidden="true">·</span>
                 <span>{course.format}</span>
+                <span className="rounded-full bg-[#016FEA] px-3 py-1 font-semibold text-white">
+                  Online & Offline Classes Available
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-tight text-white leading-[1.12]">

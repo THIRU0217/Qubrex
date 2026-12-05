@@ -19,9 +19,13 @@ export interface Course {
   title: string;
   shortTitle: string;
   category: CourseCategory;
+  /** Featured on the home page and badged on its card. */
+  flagship?: boolean;
   duration: string;
   fee: string;
   feeNumeric: number;
+  /** Fee before the offer, shown crossed out. */
+  regularFeeNumeric: number;
   format: string;
   level: string;
   summary: string;
@@ -60,6 +64,149 @@ export const COURSE_CATEGORIES: ('All' | CourseCategory)[] = [
 
 export const COURSES: Course[] = [
   {
+    slug: 'forward-deployed-engineer',
+    title: 'Forward Deployed Engineer (FDE)',
+    shortTitle: 'Forward Deployed Engineer',
+    category: 'IT & Core',
+    flagship: true,
+    duration: '6 Months',
+    fee: '₹80,000',
+    feeNumeric: 80000,
+    regularFeeNumeric: 120000,
+    format: 'Live Mentor-Led Cohort',
+    level: 'Coding Basics Required',
+    summary:
+      'Learn to build, integrate and ship AI solutions inside real businesses: LLM apps, agents, enterprise data, cloud deployment and client delivery.',
+    heroHeadline: 'Turn AI models into working solutions inside a customer’s business.',
+    overview:
+      'A Forward Deployed Engineer works close to the customer: understanding the business problem, building the solution and getting it running in production. Over six months you combine full-stack and data engineering with LLM applications, agent workflows, enterprise integration, security, cloud deployment and the communication skills needed to scope and present a solution.',
+    audience: [
+      'Software developers who want to move into customer-facing AI engineering roles',
+      'Engineering and computer application students or graduates who already know programming basics',
+      'Data, DevOps and support engineers who want to build and deploy complete AI solutions',
+    ],
+    image: '/images/courses/course_forward_deployed_engineer.jpg',
+    imageAlt: 'Engineer showing an AI application on a laptop to two business clients',
+    curriculum: [
+      {
+        moduleNumber: '01',
+        title: 'Full Stack & Data Foundations for Field Engineering',
+        duration: 'Weeks 1–4',
+        topics: [
+          'Python and TypeScript services, REST APIs and authentication basics',
+          'SQL, data modeling and cleaning messy real-world data',
+          'Git, Linux and Docker workflows for fast, repeatable delivery',
+        ],
+        deliverable: 'Internal operations tool with an API, database and web interface',
+      },
+      {
+        moduleNumber: '02',
+        title: 'LLM Applications, Retrieval & Evaluation',
+        duration: 'Weeks 5–8',
+        topics: [
+          'Model APIs, structured outputs and prompt design',
+          'Retrieval-augmented generation over business documents with citations',
+          'Test sets and automated checks for accuracy, cost and latency',
+        ],
+        deliverable: 'Document question-answering assistant with a measured evaluation report',
+      },
+      {
+        moduleNumber: '03',
+        title: 'AI Agents, Tool Calling & MCP',
+        duration: 'Weeks 9–12',
+        topics: [
+          'Function calling, multi-step agent workflows and human approval steps',
+          'Building Model Context Protocol (MCP) servers for business systems',
+          'Guardrails, retries and safe handling of actions that change data',
+        ],
+        deliverable: 'Agent that completes a business workflow with approval checkpoints',
+      },
+      {
+        moduleNumber: '04',
+        title: 'Enterprise Integration, Pipelines & Security',
+        duration: 'Weeks 13–16',
+        topics: [
+          'Connecting CRMs, spreadsheets, databases and third-party APIs',
+          'Scheduled and event-driven data pipelines',
+          'Single sign-on, role-based access, personal data handling and prompt injection defence',
+        ],
+        deliverable: 'Secure integration syncing business data into an AI application',
+      },
+      {
+        moduleNumber: '05',
+        title: 'Cloud Deployment, Observability & Reliability',
+        duration: 'Weeks 17–20',
+        topics: [
+          'Containers, CI/CD pipelines and cloud deployment',
+          'Logging, tracing, alerting and token cost monitoring',
+          'Debugging production incidents and writing handover runbooks',
+        ],
+        deliverable: 'Deployed application with monitoring dashboard and runbook',
+      },
+      {
+        moduleNumber: '06',
+        title: 'Customer Discovery, Solution Design & Delivery Capstone',
+        duration: 'Weeks 21–24',
+        topics: [
+          'Running discovery interviews and writing a clear problem statement',
+          'Scoping a pilot, estimating effort and agreeing success measures',
+          'Demonstrating, defending and handing over a solution to stakeholders',
+        ],
+        deliverable: 'End-to-end pilot presented to a review panel with a solution document',
+      },
+    ],
+    tools: [
+      'Python',
+      'TypeScript',
+      'SQL / PostgreSQL',
+      'FastAPI',
+      'Next.js',
+      'Gemini & OpenAI SDKs',
+      'LangGraph',
+      'MCP (Model Context Protocol)',
+      'Qdrant',
+      'Docker',
+      'GitHub Actions',
+      'Langfuse',
+    ],
+    projects: [
+      {
+        title: 'Customer Support Knowledge Agent',
+        scope: 'RAG + Evaluation + Web App',
+        description:
+          'Assistant answering from company documents with citations, escalation to a person and a tracked accuracy score.',
+      },
+      {
+        title: 'Operations Automation with Approvals',
+        scope: 'Agents + MCP + Business APIs',
+        description:
+          'Workflow that reads requests, updates records and waits for human approval before any sensitive change.',
+      },
+      {
+        title: 'Client Pilot Deployment',
+        scope: 'Discovery + Cloud + Handover',
+        description:
+          'A scoped business problem taken from interview notes to a deployed, monitored solution with documentation.',
+      },
+    ],
+    outcomes: {
+      roles: [
+        'Forward Deployed Engineer',
+        'AI Solutions Engineer',
+        'Applied AI Engineer',
+        'Customer Solutions Engineer',
+      ],
+      highlights: [
+        'Portfolio showing complete solutions, from business problem to deployment',
+        'Practice explaining technical decisions to non-technical stakeholders',
+        'Hands-on experience with evaluation, security and monitoring of AI systems',
+      ],
+    },
+    seoTitle: 'Forward Deployed Engineer (FDE) Course | Qubrex',
+    seoDescription:
+      '6-month Forward Deployed Engineer (FDE) course covering AI agents, RAG, enterprise integration, cloud deployment and client delivery for ₹80,000.',
+  },
+  {
     slug: 'full-stack-development-mern-nextjs-ai',
     title: 'Full Stack Development (MERN + Next.js + AI)',
     shortTitle: 'Full Stack Development',
@@ -67,6 +214,7 @@ export const COURSES: Course[] = [
     duration: '6 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to Production-Ready',
     summary:
@@ -197,6 +345,7 @@ export const COURSES: Course[] = [
     duration: '6 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to Applied Practitioner',
     summary:
@@ -327,6 +476,7 @@ export const COURSES: Course[] = [
     duration: '5 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Intermediate & Career Track',
     summary:
@@ -457,6 +607,7 @@ export const COURSES: Course[] = [
     duration: '5 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Foundational to Practitioner',
     summary:
@@ -587,6 +738,7 @@ export const COURSES: Course[] = [
     duration: '4 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Software & AI Builders',
     summary:
@@ -706,6 +858,7 @@ export const COURSES: Course[] = [
     duration: '6 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to Production-Ready',
     summary:
@@ -836,6 +989,7 @@ export const COURSES: Course[] = [
     duration: '6 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to Enterprise-Ready',
     summary:
@@ -966,6 +1120,7 @@ export const COURSES: Course[] = [
     duration: '5 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Foundational to Data Platform Ready',
     summary:
@@ -1096,6 +1251,7 @@ export const COURSES: Course[] = [
     duration: '3 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to BI Analyst',
     summary:
@@ -1211,6 +1367,7 @@ export const COURSES: Course[] = [
     duration: '4 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to Oracle Specialist',
     summary:
@@ -1326,6 +1483,7 @@ export const COURSES: Course[] = [
     duration: '4 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Mentor-Led Cohort',
     level: 'Beginner to SDET Ready',
     summary:
@@ -1445,6 +1603,7 @@ export const COURSES: Course[] = [
     duration: '5 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Studio Cohort',
     level: 'Beginner to Product Designer',
     summary:
@@ -1571,6 +1730,7 @@ export const COURSES: Course[] = [
     duration: '4 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Studio Cohort',
     level: 'Beginner to Studio-Ready',
     summary:
@@ -1685,6 +1845,7 @@ export const COURSES: Course[] = [
     duration: '4 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Campaign Cohort',
     level: 'Beginner to Growth Strategist',
     summary:
@@ -1801,6 +1962,7 @@ export const COURSES: Course[] = [
     duration: '5 Months',
     fee: '₹36,000',
     feeNumeric: 36000,
+    regularFeeNumeric: 46000,
     format: 'Live Hardware Lab Cohort',
     level: 'Beginner to Firmware Engineer',
     summary:
@@ -1922,6 +2084,19 @@ export const COURSES: Course[] = [
       '5-month Embedded Systems & IoT course covering Embedded C, STM32, ESP32, FreeRTOS and MQTT cloud pipelines in hardware labs at Qubrex for ₹36,000.',
   },
 ];
+
+/** The lowest program fee, quoted as the starting price across the site. */
+export const STARTING_FEE = '₹36,000';
+
+/** Regular price and saving. The percentage is rounded down so it is never overstated. */
+export function getOffer(course: Course) {
+  return {
+    regularFee: `₹${course.regularFeeNumeric.toLocaleString('en-IN')}`,
+    percentOff: Math.floor((1 - course.feeNumeric / course.regularFeeNumeric) * 100),
+  };
+}
+
+export const MAX_PERCENT_OFF = Math.max(...COURSES.map((course) => getOffer(course).percentOff));
 
 export function getCourseBySlug(slug: string): Course | undefined {
   return COURSES.find((course) => course.slug === slug);

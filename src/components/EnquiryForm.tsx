@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { COURSES, COURSE_CATEGORIES, type CourseCategory } from '../data/courses';
+import OfferPrice from './OfferPrice';
+import { cleanPhone, getEmailError, getPhoneError } from '../utils/validation';
 
 // Web app URL of the Google Apps Script in apps-script/Code.gs. It is public by design.
 const ENQUIRY_ENDPOINT =
@@ -26,16 +28,19 @@ interface SubmissionSuccess {
   course: string;
 }
 
+const DEFAULT_COURSE = (COURSES.find((c) => !c.flagship) ?? COURSES[0]).title;
+const findCourse = (title: string) => COURSES.find((c) => c.title === title);
+
 export default function EnquiryForm({
   defaultCourse = '',
   heading = 'Request a Program Consultation',
-  subheading = 'Share your background and preferred track. An admissions advisor will walk you through cohort dates, syllabus depth, and the ₹36,000 flat fee.',
+  subheading = 'Share your background and preferred track. An admissions advisor will walk you through cohort dates, syllabus depth, and program fees.',
 }: EnquiryFormProps) {
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
     phone: '',
-    course: defaultCourse || COURSES[0].title,
+    course: defaultCourse || DEFAULT_COURSE,
     message: '',
   });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -49,6 +54,7 @@ export default function EnquiryForm({
     }
   }, [defaultCourse]);
 
+  const selectedCourse = findCourse(form.course);
   const categories = COURSE_CATEGORIES.filter((c): c is CourseCategory => c !== 'All');
 
   const validateClient = (): Record<string, string> => {
@@ -56,12 +62,13 @@ export default function EnquiryForm({
     if (form.name.trim().length < 2) {
       errors.name = 'Please enter your full name.';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      errors.email = 'Please enter a valid email address.';
+    const emailError = getEmailError(form.email);
+    if (emailError) {
+      errors.email = emailError;
     }
-    const digits = form.phone.replace(/[^\d]/g, '');
-    if (digits.length < 10 || digits.length > 15) {
-      errors.phone = 'Please enter a valid 10-digit phone number.';
+    const phoneError = getPhoneError(form.phone);
+    if (phoneError) {
+      errors.phone = phoneError;
     }
     if (!form.course.trim()) {
       errors.course = 'Please select a course.';
@@ -86,7 +93,11 @@ export default function EnquiryForm({
         method: 'POST',
         // Apps Script cannot answer a CORS preflight, so the JSON is sent as plain text.
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          email: form.email.trim(),
+          phone: `+91 ${form.phone}`,
+        }),
       });
 
       const data = await response.json();
@@ -107,7 +118,7 @@ export default function EnquiryForm({
         name: '',
         email: '',
         phone: '',
-        course: defaultCourse || COURSES[0].title,
+        course: defaultCourse || DEFAULT_COURSE,
         message: '',
       });
     } catch {
@@ -119,7 +130,7 @@ export default function EnquiryForm({
 
   if (success) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+      <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
         <div className="flex items-start gap-4">
           <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6 text-emerald-600" />
@@ -134,7 +145,7 @@ export default function EnquiryForm({
             <p className="text-base text-slate-600 leading-relaxed">{success.message}</p>
             <div className="pt-2 text-sm text-slate-500">
               Selected program: <span className="font-semibold text-slate-800">{success.course}</span>{' '}
-              (₹36,000 flat fee)
+              ({findCourse(success.course)?.fee} offer fee)
             </div>
             <div className="pt-4">
               <button
@@ -155,7 +166,7 @@ export default function EnquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(15,23,42,0.05)] space-y-6"
+      className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(15,23,42,0.05)] space-y-6"
     >
       <div className="space-y-2">
         <h3 className="text-2xl font-bold tracking-tight text-slate-900">{heading}</h3>
@@ -188,7 +199,7 @@ export default function EnquiryForm({
               if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
             }}
             placeholder="Aarav Mehta"
-            className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
+            className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 focus:bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
               fieldErrors.name ? 'border-red-400' : 'border-slate-300'
             }`}
           />
@@ -204,17 +215,29 @@ export default function EnquiryForm({
             name="email"
             type="email"
             required
+            autoComplete="email"
+            maxLength={160}
             value={form.email}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'enquiry-email-error' : undefined}
+            onBlur={() => {
+              if (form.email) setFieldErrors((prev) => ({ ...prev, email: getEmailError(form.email) }));
+            }}
             onChange={(e) => {
-              setForm((prev) => ({ ...prev, email: e.target.value }));
+              const email = e.target.value.replace(/\s/g, '');
+              setForm((prev) => ({ ...prev, email }));
               if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
             }}
-            placeholder="aarav@example.com"
-            className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
+            placeholder="name@gmail.com"
+            className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 focus:bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
               fieldErrors.email ? 'border-red-400' : 'border-slate-300'
             }`}
           />
-          {fieldErrors.email && <p className="text-xs text-red-600">{fieldErrors.email}</p>}
+          {fieldErrors.email && (
+            <p id="enquiry-email-error" className="text-xs text-red-600">
+              {fieldErrors.email}
+            </p>
+          )}
         </div>
       </div>
 
@@ -223,22 +246,41 @@ export default function EnquiryForm({
           <label htmlFor="enquiry-phone" className="block text-sm font-medium text-slate-800">
             Phone Number <span className="text-red-600">*</span>
           </label>
-          <input
-            id="enquiry-phone"
-            name="phone"
-            type="tel"
-            required
-            value={form.phone}
-            onChange={(e) => {
-              setForm((prev) => ({ ...prev, phone: e.target.value }));
-              if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
-            }}
-            placeholder="+91 98765 43210"
-            className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors tabular-nums ${
+          <div
+            className={`flex overflow-hidden rounded-xl border bg-slate-50 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#016FEA]/20 focus-within:border-[#016FEA] transition-colors ${
               fieldErrors.phone ? 'border-red-400' : 'border-slate-300'
             }`}
-          />
-          {fieldErrors.phone && <p className="text-xs text-red-600">{fieldErrors.phone}</p>}
+          >
+            <span className="flex items-center px-3.5 text-sm font-semibold text-slate-700 border-r border-slate-300 select-none">
+              +91
+            </span>
+            <input
+              id="enquiry-phone"
+              name="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              required
+              value={form.phone}
+              aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={fieldErrors.phone ? 'enquiry-phone-error' : undefined}
+              onBlur={() => {
+                if (form.phone) setFieldErrors((prev) => ({ ...prev, phone: getPhoneError(form.phone) }));
+              }}
+              onChange={(e) => {
+                const phone = cleanPhone(e.target.value);
+                setForm((prev) => ({ ...prev, phone }));
+                if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
+              }}
+              placeholder="10-digit mobile number"
+              className="w-full min-w-0 px-3.5 py-3 text-sm bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none tabular-nums"
+            />
+          </div>
+          {fieldErrors.phone && (
+            <p id="enquiry-phone-error" className="text-xs text-red-600">
+              {fieldErrors.phone}
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -254,7 +296,7 @@ export default function EnquiryForm({
               setForm((prev) => ({ ...prev, course: e.target.value }));
               if (fieldErrors.course) setFieldErrors((prev) => ({ ...prev, course: '' }));
             }}
-            className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
+            className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 focus:bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors ${
               fieldErrors.course ? 'border-red-400' : 'border-slate-300'
             }`}
           >
@@ -283,19 +325,22 @@ export default function EnquiryForm({
           value={form.message}
           onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
           placeholder="Tell us about your current education or work experience, and when you plan to start..."
-          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors resize-y"
+          className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#016FEA]/20 focus:border-[#016FEA] transition-colors resize-y"
         />
       </div>
 
       <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs text-slate-500">
-          Flat program fee: <span className="font-semibold text-slate-800 tabular-nums">₹36,000</span> ·
-          EMI options available
-        </p>
+        <div className="space-y-1 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Offer fee:</span>
+            {selectedCourse && <OfferPrice course={selectedCourse} />}
+          </div>
+          <p>EMI options available</p>
+        </div>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] disabled:opacity-60 rounded-lg shadow-[0_2px_10px_rgba(1,111,234,0.24)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#016FEA] focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] disabled:opacity-60 rounded-full shadow-[0_2px_10px_rgba(1,111,234,0.24)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#016FEA] focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>

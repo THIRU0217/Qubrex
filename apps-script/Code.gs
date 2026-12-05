@@ -7,7 +7,9 @@
  */
 
 var RECIPIENTS = ['qubrexedu@gmail.com', 'info@qubrex.in'];
-var PROGRAM_FEE = '₹36,000';
+// Keep in step with src/data/courses.ts.
+var DEFAULT_FEE = '₹36,000';
+var COURSE_FEES = { 'Forward Deployed Engineer (FDE)': '₹80,000' };
 var SHEET_TITLE = 'Qubrex Enquiries';
 var FIRST_ID = 1003; // QBX-1001 and QBX-1002 were issued by the earlier server.
 var HEADERS = [
@@ -64,7 +66,7 @@ function doPost(e) {
 
       sheet.appendRow([
         record.id, record.submittedAt, cell_(record.name), cell_(record.email), cell_(record.phone),
-        cell_(record.course), PROGRAM_FEE, cell_(record.message || '—'), 'Pending',
+        cell_(record.course), fee_(record.course), cell_(record.message || '—'), 'Pending',
         RECIPIENTS.join(', ')
       ]);
       row = sheet.getLastRow();
@@ -154,6 +156,10 @@ function getSheet_() {
   return sheet;
 }
 
+function fee_(course) {
+  return Object.prototype.hasOwnProperty.call(COURSE_FEES, course) ? COURSE_FEES[course] : DEFAULT_FEE;
+}
+
 /** Stops visitor text from being run as a spreadsheet formula. */
 function cell_(value) {
   return /^[=+\-@]/.test(value) ? "'" + value : value;
@@ -190,7 +196,7 @@ function send_(record, sheet) {
         'Email        : ' + record.email,
         'Phone        : ' + record.phone,
         'Course       : ' + record.course,
-        'Program Fee  : ' + PROGRAM_FEE,
+        'Program Fee  : ' + fee_(record.course),
         'Message      : ' + message,
         '',
         'All enquiries are collected in the Qubrex Enquiries sheet.',
@@ -235,7 +241,7 @@ function html_(record, message) {
     '<div style="background:#eef6ff;border:1px solid #cfe3ff;border-radius:12px;padding:18px 20px;">' +
     '<p style="' + label + 'color:#016FEA;">Interested Course</p>' +
     '<p style="margin:0;font-size:18px;color:#0f172a;font-weight:700;">' + escape_(record.course) + '</p>' +
-    '<p style="margin:8px 0 0;font-size:14px;color:#64748b;">Program Fee: <b style="color:#016FEA;">' + PROGRAM_FEE + '</b></p></div>' +
+    '<p style="margin:8px 0 0;font-size:14px;color:#64748b;">Program Fee: <b style="color:#016FEA;">' + fee_(record.course) + '</b></p></div>' +
     '<p style="' + label + 'margin-top:24px;">Student Details</p>' +
     '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:12px;">' +
     detail('Full Name', escape_(record.name)) +

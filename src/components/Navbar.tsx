@@ -32,7 +32,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md shadow-[0_4px_24px_rgba(11,23,48,0.07)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
@@ -52,7 +52,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700"
         >
           <button
             type="button"
@@ -88,7 +88,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={handleEnquireClick}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-lg shadow-[0_2px_8px_rgba(1,111,234,0.22)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#016FEA] focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-full shadow-[0_4px_14px_rgba(1,111,234,0.3)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#016FEA] focus-visible:ring-offset-2"
           >
             Enquire Now
           </button>

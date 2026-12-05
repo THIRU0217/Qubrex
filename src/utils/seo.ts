@@ -16,7 +16,7 @@ export interface SeoOptions {
 export const HOME_SEO: SeoOptions = {
   title: 'Qubrex | Career Courses in Puducherry & Nearby Towns',
   description:
-    'Career courses in AI, full stack, Power BI, UI/UX, digital marketing and embedded IoT for Puducherry, Cuddalore, Villupuram and Chidambaram. ₹36,000 per cohort.',
+    'Career courses in AI, full stack, Power BI, UI/UX, digital marketing and embedded IoT for Puducherry, Cuddalore, Villupuram and Chidambaram. Fees from ₹36,000.',
 };
 
 export const NOT_FOUND_SEO: SeoOptions = {

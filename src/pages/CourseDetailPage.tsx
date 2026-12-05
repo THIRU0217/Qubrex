@@ -10,10 +10,11 @@ import {
   FolderGit2,
   Wrench,
 } from 'lucide-react';
-import { getCourseBySlug, getRelatedCourses } from '../data/courses';
+import { COURSES, getCourseBySlug, getRelatedCourses } from '../data/courses';
 import CourseCard from '../components/CourseCard';
 import CourseImage from '../components/CourseImage';
 import EnquiryForm from '../components/EnquiryForm';
+import OfferPrice from '../components/OfferPrice';
 import { applySeoMetadata, getCourseSeo } from '../utils/seo';
 
 export default function CourseDetailPage() {
@@ -36,7 +37,7 @@ export default function CourseDetailPage() {
     } else {
       applySeoMetadata({
         title: 'Program Not Found | Qubrex',
-        description: 'Explore all 15 career-focused programs at Qubrex.',
+        description: 'Explore all career-focused programs at Qubrex.',
         course: null,
         robots: 'noindex',
       });
@@ -48,7 +49,7 @@ export default function CourseDetailPage() {
       <main className="py-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto text-center space-y-6">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">Program not found</h1>
         <p className="text-base text-slate-600">
-          The course you requested does not exist or may have moved. Browse all 15 Qubrex programs
+          The course you requested does not exist or may have moved. Browse all {COURSES.length} Qubrex programs
           below.
         </p>
         <Link
@@ -76,39 +77,41 @@ export default function CourseDetailPage() {
   return (
     <main>
       {/* Course Hero */}
-      <section className="bg-white pt-8 pb-16 sm:pt-12 sm:pb-20 border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 mb-8">
-            <Link to="/" className="hover:text-[#016FEA] transition-colors">
+      <section className="bg-white pt-3 pb-12 sm:pb-16">
+        <div className="px-3 sm:px-4">
+        <div className="rounded-[1.75rem] sm:rounded-[2.5rem] bg-ink pt-8 pb-24 sm:pt-12 sm:pb-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-400 mb-8">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link to="/" state={{ scrollTo: 'programs' }} className="hover:text-[#016FEA] transition-colors">
+            <Link to="/" state={{ scrollTo: 'programs' }} className="hover:text-white transition-colors">
               {course.category}
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-900 font-medium truncate">{course.shortTitle}</span>
+            <span className="text-white font-medium truncate">{course.shortTitle}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-slate-600">
-                <span className="font-semibold text-[#016FEA]">{course.category}</span>
+              <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-slate-300">
+                <span className="rounded-full bg-white/10 px-3 py-1 font-semibold text-brand-light">{course.category}</span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">{course.duration}</span>
                 <span aria-hidden="true">·</span>
                 <span>{course.format}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-tight text-slate-900 leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-tight text-white leading-[1.12]">
                 {course.title}
               </h1>
 
-              <p className="text-lg text-slate-700 font-medium leading-relaxed">
+              <p className="text-lg text-slate-100 font-medium leading-relaxed">
                 {course.heroHeadline}
               </p>
 
-              <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
                 {course.summary}
               </p>
 
@@ -116,7 +119,7 @@ export default function CourseDetailPage() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('course-enquire')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-xl shadow-[0_4px_16px_rgba(1,111,234,0.25)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-full shadow-[0_8px_24px_rgba(1,111,234,0.4)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Enquire for This Program</span>
                   <ArrowRight className="w-4 h-4" />
@@ -125,7 +128,7 @@ export default function CourseDetailPage() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('curriculum')}
-                  className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-white border border-white/30 bg-white/10 hover:bg-white/20 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Explore Curriculum
                 </button>
@@ -133,7 +136,7 @@ export default function CourseDetailPage() {
             </div>
 
             <div className="lg:col-span-5 flex">
-              <div className="w-full rounded-2xl overflow-hidden border border-slate-200 shadow-[0_14px_40px_rgba(15,23,42,0.07)] bg-slate-100 min-h-[240px]">
+              <div className="w-full rounded-3xl overflow-hidden border border-white/10 shadow-[0_24px_60px_rgba(2,10,30,0.45)] bg-ink-soft min-h-[240px]">
                 <CourseImage
                   src={course.image}
                   alt={course.imageAlt}
@@ -144,15 +147,22 @@ export default function CourseDetailPage() {
             </div>
           </div>
 
+        </div>
+        </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Key Program Specs Strip */}
-          <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative -mt-12 sm:-mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,23,48,0.12)]">
             <div>
               <p className="text-xs font-medium text-slate-500">Program Duration</p>
               <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">{course.duration}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-500">Total Program Fee</p>
-              <p className="mt-1 text-xl font-bold text-[#016FEA] tabular-nums">{course.fee}</p>
+              <p className="text-xs font-medium text-slate-500">Total Program Fee (Offer)</p>
+              <div className="mt-1">
+                <OfferPrice course={course} size="md" />
+              </div>
             </div>
             <div>
               <p className="text-xs font-medium text-slate-500">Delivery Format</p>
@@ -177,7 +187,7 @@ export default function CourseDetailPage() {
             <p className="text-base text-slate-600 leading-relaxed">{course.overview}</p>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-4">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-4">
             <h3 className="text-lg font-bold tracking-tight text-slate-900">
               Who this program is built for
             </h3>
@@ -212,7 +222,7 @@ export default function CourseDetailPage() {
               return (
                 <div
                   key={mod.moduleNumber}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.02)]"
+                  className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.02)]"
                 >
                   <button
                     type="button"
@@ -310,7 +320,7 @@ export default function CourseDetailPage() {
               {course.projects.map((project, idx) => (
                 <div
                   key={project.title}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col justify-between space-y-4"
+                  className="bg-white rounded-3xl border border-slate-200 p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2.5">
                     <p className="text-xs font-mono font-semibold text-[#016FEA] tabular-nums">
@@ -331,7 +341,7 @@ export default function CourseDetailPage() {
       {/* Career Outcomes & Transparent Fee */}
       <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-7 bg-slate-50/80 rounded-2xl border border-slate-200 p-8 space-y-6">
+          <div className="lg:col-span-7 bg-slate-50/80 rounded-3xl border border-slate-200 p-8 space-y-6">
             <div className="flex items-center gap-2.5">
               <Briefcase className="w-5 h-5 text-[#016FEA]" />
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Career Outcomes</h2>
@@ -364,34 +374,30 @@ export default function CourseDetailPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-[#016FEA]/25 shadow-[0_12px_36px_rgba(1,111,234,0.08)] p-8 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 bg-ink rounded-3xl shadow-[0_24px_60px_rgba(11,23,48,0.2)] p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
-              <p className="text-sm font-semibold text-[#016FEA]">Transparent Program Fee</p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-bold tracking-tight text-slate-900 tabular-nums">
-                  {course.fee}
-                </span>
-                <span className="text-sm text-slate-500">complete cohort fee</span>
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                One flat fee across every Qubrex track—no upsell tiers, no hidden exam fees.
+              <p className="text-sm font-semibold text-brand-light">Offer Program Fee</p>
+              <OfferPrice course={course} dark size="lg" />
+              <p className="text-sm text-slate-400">complete cohort fee</p>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                One clear program fee—no upsell tiers, no hidden exam fees.
               </p>
 
-              <ul className="pt-4 space-y-2.5 border-t border-slate-100 text-sm text-slate-700">
+              <ul className="pt-4 space-y-2.5 border-t border-white/15 text-sm text-slate-200">
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#016FEA] shrink-0" />
+                  <Check className="w-4 h-4 text-brand-light shrink-0" />
                   <span>Full {course.duration} live mentor-led instruction</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#016FEA] shrink-0" />
+                  <Check className="w-4 h-4 text-brand-light shrink-0" />
                   <span>3 capstone project reviews & portfolio audit</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#016FEA] shrink-0" />
+                  <Check className="w-4 h-4 text-brand-light shrink-0" />
                   <span>Mock technical interviews & placement support</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#016FEA] shrink-0" />
+                  <Check className="w-4 h-4 text-brand-light shrink-0" />
                   <span>Flexible installment plans available on request</span>
                 </li>
               </ul>
@@ -400,7 +406,7 @@ export default function CourseDetailPage() {
             <button
               type="button"
               onClick={() => scrollToSection('course-enquire')}
-              className="w-full py-3.5 px-6 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-xl shadow-[0_4px_14px_rgba(1,111,234,0.24)] transition-colors cursor-pointer"
+              className="w-full py-3.5 px-6 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-full shadow-[0_4px_14px_rgba(1,111,234,0.4)] transition-colors cursor-pointer"
             >
               Reserve Seat / Enquire Now
             </button>
@@ -423,7 +429,7 @@ export default function CourseDetailPage() {
               state={{ scrollTo: 'programs' }}
               className="text-sm font-semibold text-[#016FEA] hover:underline whitespace-nowrap shrink-0"
             >
-              View All 15 Programs
+              View All {COURSES.length} Programs
             </Link>
           </div>
 
@@ -441,7 +447,7 @@ export default function CourseDetailPage() {
           <EnquiryForm
             defaultCourse={course.title}
             heading={`Enquire about ${course.shortTitle}`}
-            subheading={`Ask about the next ${course.duration} cohort for ${course.title}, schedule a free syllabus walkthrough, or discuss installment options for the ₹36,000 fee.`}
+            subheading={`Ask about the next ${course.duration} cohort for ${course.title}, schedule a free syllabus walkthrough, or discuss installment options for the ${course.fee} offer fee.`}
           />
         </div>
       </section>

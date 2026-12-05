@@ -6,6 +6,9 @@
   --color-brand: #016FEA;
   --color-brand-dark: #0058C4;
   --color-brand-soft: #EFF6FF;
+  --color-ink: #0B1730;
+  --color-ink-soft: #16274A;
+  --color-brand-light: #7DB8FF;
 }
 
 @layer base {

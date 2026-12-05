@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { COURSES, type CourseCategory } from '../data/courses';
+import { COURSES, STARTING_FEE, type CourseCategory } from '../data/courses';
 
 const LOGO_SRC = '/assets/aistudio/qubrex_logo_transparent_4k_3de58349.png';
 
@@ -7,7 +7,7 @@ const TRACKS: CourseCategory[] = ['IT & Core', 'Design', 'Marketing', 'Embedded'
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 border-t border-slate-200/80 text-slate-600">
+    <footer className="bg-slate-100 rounded-t-[2.5rem] sm:rounded-t-[4rem] text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-slate-200">
           <div className="lg:col-span-2 space-y-4">
@@ -73,7 +73,9 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Qubrex Academy. Beyond Learning Into Careers.</p>
-          <p className="tabular-nums">All 15 Programs · Flat ₹36,000 Program Fee</p>
+          <p className="tabular-nums">
+            All {COURSES.length} Programs · Fees from {STARTING_FEE}
+          </p>
         </div>
       </div>
     </footer>

@@ -66,9 +66,9 @@ export const WHY_QUBREX_PILLARS = [
   },
   {
     number: '03',
-    title: 'Transparent Flat ₹36,000 Fee',
+    title: 'Transparent Program Fees',
     description:
-      'Every program across all four tracks is priced cleanly at ₹36,000—covering live cohort instruction, lab reviews, capstone evaluations, and career placement preparation with zero upsell tiers.',
+      'Every program shows one clear fee—an offer price of ₹36,000 (regular ₹46,000) for most courses and ₹80,000 (regular ₹1,20,000) for the flagship Forward Deployed Engineer program—covering live cohort instruction, lab reviews, capstone evaluations, and career placement preparation with zero upsell tiers.',
   },
   {
     number: '04',

@@ -15,6 +15,9 @@ import CourseCard from '../components/CourseCard';
 import CourseImage from '../components/CourseImage';
 import EnquiryForm from '../components/EnquiryForm';
 import OfferPrice from '../components/OfferPrice';
+import WorkshopPromo from '../components/WorkshopPromo';
+import FaqSection from '../components/FaqSection';
+import { courseDetailFaqs } from '../data/faqs';
 import { applySeoMetadata, getCourseSeo } from '../utils/seo';
 
 export default function CourseDetailPage() {
@@ -38,7 +41,6 @@ export default function CourseDetailPage() {
       applySeoMetadata({
         title: 'Program Not Found | Qubrex',
         description: 'Explore all career-focused programs at Qubrex.',
-        course: null,
         robots: 'noindex',
       });
     }
@@ -53,7 +55,7 @@ export default function CourseDetailPage() {
           below.
         </p>
         <Link
-          to="/"
+          to="/programs"
           className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#016FEA] hover:bg-[#0058C4] rounded-xl transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -86,7 +88,7 @@ export default function CourseDetailPage() {
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link to="/" state={{ scrollTo: 'programs' }} className="hover:text-white transition-colors">
+            <Link to="/programs" className="hover:text-white transition-colors">
               {course.category}
             </Link>
             <span aria-hidden="true">/</span>
@@ -142,6 +144,7 @@ export default function CourseDetailPage() {
               <div className="w-full rounded-3xl overflow-hidden border border-white/10 shadow-[0_24px_60px_rgba(2,10,30,0.45)] bg-ink-soft min-h-[240px]">
                 <CourseImage
                   src={course.image}
+                  priority
                   alt={course.imageAlt}
                   title={course.title}
                   className="w-full h-full lg:h-full object-cover"
@@ -417,6 +420,10 @@ export default function CourseDetailPage() {
         </div>
       </section>
 
+      <FaqSection faqs={courseDetailFaqs(course)} heading={`${course.title}: frequently asked questions`} />
+
+      <WorkshopPromo />
+
       {/* Related Courses */}
       <section className="py-16 sm:py-20 bg-slate-50/70 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -428,8 +435,7 @@ export default function CourseDetailPage() {
               </h2>
             </div>
             <Link
-              to="/"
-              state={{ scrollTo: 'programs' }}
+              to="/programs"
               className="text-sm font-semibold text-[#016FEA] hover:underline whitespace-nowrap shrink-0"
             >
               View All {COURSES.length} Programs

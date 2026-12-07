@@ -1,9 +1,25 @@
 import { Link } from 'react-router-dom';
 import { COURSES, STARTING_FEE, type CourseCategory } from '../data/courses';
+import { GUIDES } from '../data/guides';
+import { LANDING_PAGES } from '../data/landingPages';
+import { NAV_ITEMS } from './Navbar';
 
-const LOGO_SRC = '/assets/aistudio/qubrex_logo_transparent_4k_3de58349.png';
+const LOGO_SRC = '/assets/qubrex-logo.png';
 
 const TRACKS: CourseCategory[] = ['IT & Core', 'Design', 'Marketing', 'Embedded'];
+
+// Draft pages have no group, so they never appear here.
+const SEARCH_GROUPS = [
+  { label: 'Courses in Puducherry', links: LANDING_PAGES.filter((p) => p.group === 'course') },
+  { label: 'Locations', links: LANDING_PAGES.filter((p) => p.group === 'location') },
+  {
+    label: 'Workshop and guides',
+    links: [
+      ...LANDING_PAGES.filter((p) => p.group === 'workshop'),
+      ...GUIDES.map((g) => ({ slug: g.slug, footerLabel: g.h1 })),
+    ],
+  },
+].map((group) => ({ ...group, links: group.links.map((p) => ({ slug: p.slug, footerLabel: p.footerLabel })) }));
 
 export default function Footer() {
   return (
@@ -15,6 +31,9 @@ export default function Footer() {
               <img
                 src={LOGO_SRC}
                 alt="Qubrex — Beyond Learning Into Careers"
+                width={506}
+                height={120}
+                loading="lazy"
                 className="h-9 w-auto object-contain"
               />
             </Link>
@@ -42,7 +61,7 @@ export default function Footer() {
                   9150232601
                 </a>
               </p>
-              <p className="text-slate-500">Puducherry · Mon–Sat, 9:30 AM – 8:00 PM IST</p>
+              <p className="text-slate-500">Qubrex Puducherry · Mon–Sat, 9:30 AM – 8:00 PM IST</p>
               <p className="text-slate-500">
                 Serving Puducherry, Cuddalore, Villupuram, Chidambaram and nearby towns.
               </p>
@@ -53,7 +72,7 @@ export default function Footer() {
             const trackCourses = COURSES.filter((c) => c.category === track);
             return (
               <div key={track} className="space-y-3">
-                <h3 className="text-sm font-semibold text-slate-900">{track}</h3>
+                <h2 className="text-sm font-semibold text-slate-900">{track}</h2>
                 <ul className="space-y-2.5">
                   {trackCourses.map((course) => (
                     <li key={course.slug}>
@@ -71,8 +90,38 @@ export default function Footer() {
           })}
         </div>
 
+        <div className="py-8 border-b border-slate-200">
+          <h2 className="text-sm font-semibold text-slate-900 mb-5">Popular searches</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {SEARCH_GROUPS.map((group) => (
+              <div key={group.label}>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">{group.label}</h3>
+                <ul className="space-y-2">
+                  {group.links.map((page) => (
+                    <li key={page.slug}>
+                      <Link
+                        to={`/${page.slug}`}
+                        className="text-sm text-slate-600 hover:text-[#016FEA] transition-colors duration-150"
+                      >
+                        {page.footerLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Qubrex Academy. Beyond Learning Into Careers.</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-600">
+            {NAV_ITEMS.map((item) => (
+              <Link key={item.to} to={item.to} className="hover:text-[#016FEA] transition-colors">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <p className="tabular-nums">
             All {COURSES.length} Programs · Fees from {STARTING_FEE}
           </p>

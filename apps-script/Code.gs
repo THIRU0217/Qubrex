@@ -9,7 +9,10 @@
 var RECIPIENTS = ['qubrexedu@gmail.com', 'info@qubrex.in'];
 // Keep in step with src/data/courses.ts.
 var DEFAULT_FEE = '₹36,000';
-var COURSE_FEES = { 'Forward Deployed Engineer (FDE)': '₹80,000' };
+var COURSE_FEES = {
+  'Forward Deployed Engineer (FDE)': '₹80,000',
+  'AI Application Development Workshop': '₹49'
+};
 var SHEET_TITLE = 'Qubrex Enquiries';
 var FIRST_ID = 1003; // QBX-1001 and QBX-1002 were issued by the earlier server.
 var HEADERS = [

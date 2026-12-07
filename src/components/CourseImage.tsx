@@ -6,9 +6,22 @@ interface CourseImageProps {
   alt: string;
   title: string;
   className?: string;
+  /** Intrinsic size, so the browser reserves space before the image loads. */
+  width?: number;
+  height?: number;
+  /** Above-the-fold images load immediately; everything else loads lazily. */
+  priority?: boolean;
 }
 
-export default function CourseImage({ src, alt, title, className = '' }: CourseImageProps) {
+export default function CourseImage({
+  src,
+  alt,
+  title,
+  className = '',
+  width = 1200,
+  height = 896,
+  priority = false,
+}: CourseImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -28,6 +41,11 @@ export default function CourseImage({ src, alt, title, className = '' }: CourseI
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority ? 'high' : undefined}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

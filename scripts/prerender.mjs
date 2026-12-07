@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const { renderPages, notFoundHead } = await import(
+const { renderPages, notFoundHead, redirects } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8');
@@ -37,11 +37,11 @@ function withHead(page) {
     /<link\s+rel="canonical"[^>]*>/,
     `<link rel="canonical" href="${escapeHtml(page.canonicalUrl)}" />`,
   );
-  if (page.courseJsonLd) {
-    const json = JSON.stringify(page.courseJsonLd).replace(/</g, '\\u003c');
+  if (page.jsonLd) {
+    const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c');
     html = html.replace(
       '</head>',
-      () => `  <script id="qubrex-course-jsonld" type="application/ld+json">${json}</script>\n  </head>`,
+      () => `  <script id="qubrex-page-jsonld" type="application/ld+json">${json}</script>\n  </head>`,
     );
   }
   return html;
@@ -58,11 +58,29 @@ for (const page of pages) {
   fs.writeFileSync(path.join(dist, file), html);
 }
 
-// Unknown URLs get an empty app shell marked noindex, with no canonical URL.
+// Unknown URLs get the not-found page marked noindex, with no canonical URL.
 const notFound = withHead(notFoundHead)
   .replace(/\s*<link rel="canonical"[^>]*>/, '')
-  .replace(/\s*<meta property="og:url"[^>]*>/, '');
+  .replace(/\s*<meta property="og:url"[^>]*>/, '')
+  .replace(emptyRoot, () => `<div id="root">${notFoundHead.appHtml}</div>`);
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 
+// Static hosting cannot send a 301, so retired URLs get an instant meta refresh,
+// which Google treats as a permanent redirect, plus a canonical to the target.
+for (const { from, to, canonicalUrl } of redirects) {
+  fs.writeFileSync(
+    path.join(dist, `${from.slice(1)}.html`),
+    `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<title>Redirecting…</title>\n<meta name="robots" content="noindex" />\n<link rel="canonical" href="${canonicalUrl}" />\n<meta http-equiv="refresh" content="0; url=${to}" />\n</head>\n<body><p>This page has moved to <a href="${to}">${canonicalUrl}</a>.</p></body>\n</html>\n`,
+  );
+}
+
+// The sitemap lists every indexable prerendered page; drafts and redirects are left out.
+const lastmod = new Date().toISOString().slice(0, 10);
+const urls = pages.filter((page) => page.indexable).map((page) => `  <url>\n    <loc>${page.canonicalUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+);
+
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log(`Prerendered ${pages.length} pages and 404.html`);
+console.log(`Prerendered ${pages.length} pages (${urls.length} in the sitemap), ${redirects.length} redirects and 404.html`);

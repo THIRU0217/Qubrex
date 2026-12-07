@@ -1,39 +1,35 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-const LOGO_SRC = '/assets/aistudio/qubrex_logo_transparent_4k_3de58349.png';
+const LOGO_SRC = '/assets/qubrex-logo.png';
+
+export const NAV_ITEMS = [
+  { to: '/programs', label: 'Programs' },
+  { to: '/why-qubrex', label: 'Why Qubrex' },
+  { to: '/outcomes', label: 'Outcomes' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
+];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
 
-  const handleSectionNav = (sectionId: string) => {
-    setMobileOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/', { state: { scrollTo: sectionId } });
-      return;
-    }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
+  // Scrolls to the enquiry form on this page if there is one, otherwise opens the contact page.
   const handleEnquireClick = () => {
     setMobileOpen(false);
-    const localEnquire = document.getElementById('enquire');
+    const localEnquire = document.getElementById('enquire') ?? document.getElementById('course-enquire');
     if (localEnquire) {
       localEnquire.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
-    navigate('/', { state: { scrollTo: 'enquire' } });
+    navigate('/contact');
   };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md shadow-[0_4px_24px_rgba(11,23,48,0.07)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <Link
           to="/"
           onClick={() => {
@@ -46,42 +42,29 @@ export default function Navbar() {
           <img
             src={LOGO_SRC}
             alt="Qubrex — Beyond Learning Into Careers"
+            width={506}
+            height={120}
             className="h-9 sm:h-10 w-auto object-contain"
           />
         </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700"
+          className="hidden md:flex items-center gap-5 lg:gap-8 text-sm font-semibold text-slate-700"
         >
-          <button
-            type="button"
-            onClick={() => handleSectionNav('programs')}
-            className="hover:text-[#016FEA] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-1"
-          >
-            Programs
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('why-qubrex')}
-            className="hover:text-[#016FEA] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-1"
-          >
-            Why Qubrex
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('outcomes')}
-            className="hover:text-[#016FEA] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-1"
-          >
-            Outcomes
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('enquire')}
-            className="hover:text-[#016FEA] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-1"
-          >
-            Contact
-          </button>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `hover:text-[#016FEA] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                  isActive ? 'text-[#016FEA] border-[#016FEA]' : 'border-transparent'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -107,34 +90,20 @@ export default function Navbar() {
 
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
-          <button
-            type="button"
-            onClick={() => handleSectionNav('programs')}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#016FEA]"
-          >
-            Programs
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('why-qubrex')}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#016FEA]"
-          >
-            Why Qubrex
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('outcomes')}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#016FEA]"
-          >
-            Outcomes
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSectionNav('enquire')}
-            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#016FEA]"
-          >
-            Contact
-          </button>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-50 hover:text-[#016FEA] ${
+                  isActive ? 'bg-brand-soft text-[#016FEA]' : 'text-slate-700'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
           <div className="pt-2">
             <button
               type="button"

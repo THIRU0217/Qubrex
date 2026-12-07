@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { COURSES, COURSE_CATEGORIES, type CourseCategory } from '../data/courses';
 import OfferPrice from './OfferPrice';
+import { WORKSHOP } from '../data/workshop';
 import { cleanPhone, getEmailError, getPhoneError } from '../utils/validation';
 
 // Web app URL of the Google Apps Script in apps-script/Code.gs. It is public by design.
@@ -30,6 +31,7 @@ interface SubmissionSuccess {
 
 const DEFAULT_COURSE = (COURSES.find((c) => !c.flagship) ?? COURSES[0]).title;
 const findCourse = (title: string) => COURSES.find((c) => c.title === title);
+const feeFor = (title: string) => (title === WORKSHOP.title ? WORKSHOP.fee : findCourse(title)?.fee);
 
 export default function EnquiryForm({
   defaultCourse = '',
@@ -145,7 +147,7 @@ export default function EnquiryForm({
             <p className="text-base text-slate-600 leading-relaxed">{success.message}</p>
             <div className="pt-2 text-sm text-slate-500">
               Selected program: <span className="font-semibold text-slate-800">{success.course}</span>{' '}
-              ({findCourse(success.course)?.fee} offer fee)
+              ({feeFor(success.course)} {success.course === WORKSHOP.title ? 'fee' : 'offer fee'})
             </div>
             <div className="pt-4">
               <button
@@ -309,6 +311,11 @@ export default function EnquiryForm({
                 ))}
               </optgroup>
             ))}
+            <optgroup label="Workshops">
+              <option value={WORKSHOP.title}>
+                {WORKSHOP.title} ({WORKSHOP.duration}, {WORKSHOP.fee})
+              </option>
+            </optgroup>
           </select>
           {fieldErrors.course && <p className="text-xs text-red-600">{fieldErrors.course}</p>}
         </div>
@@ -332,8 +339,17 @@ export default function EnquiryForm({
       <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Offer fee:</span>
-            {selectedCourse && <OfferPrice course={selectedCourse} />}
+            {selectedCourse ? (
+              <>
+                <span>Offer fee:</span>
+                <OfferPrice course={selectedCourse} />
+              </>
+            ) : form.course === WORKSHOP.title ? (
+              <>
+                <span>Workshop fee:</span>
+                <span className="text-base font-bold tracking-tight text-slate-900 tabular-nums">{WORKSHOP.fee}</span>
+              </>
+            ) : null}
           </div>
           <p>EMI options available</p>
         </div>

@@ -49,8 +49,8 @@ export function ProgramsPage() {
       title="Qubrex courses: every Qubrex AI course and career program"
       intro={`Compare all ${COURSES.length} mentor-led programs across IT & Core, Design, Marketing and Embedded. Every course shows its duration, syllabus, projects and offer fee upfront.`}
     >
+      <ProgramsSection listFirst />
       <FlagshipBanner />
-      <ProgramsSection />
       <TechStackStrip />
       <AdvisorCta />
     </SectionPage>

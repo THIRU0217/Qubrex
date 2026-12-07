@@ -3,7 +3,12 @@ import { COURSES, COURSE_CATEGORIES, STARTING_FEE, type CourseCategory } from '.
 import CourseCard from '../CourseCard';
 import DisciplineTiles from '../DisciplineTiles';
 
-export default function ProgramsSection() {
+interface ProgramsSectionProps {
+  /** On the Programs page the course list comes first and the discipline tiles follow it. */
+  listFirst?: boolean;
+}
+
+export default function ProgramsSection({ listFirst = false }: ProgramsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | CourseCategory>('All');
 
   const filteredCourses =
@@ -18,17 +23,24 @@ export default function ProgramsSection() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const tiles = (
+    <DisciplineTiles
+      onSelect={(category) => {
+        setSelectedCategory(category);
+        scrollToSection('programs');
+      }}
+    />
+  );
+
   return (
     <>
-      <DisciplineTiles
-        onSelect={(category) => {
-          setSelectedCategory(category);
-          scrollToSection('programs');
-        }}
-      />
+      {!listFirst && tiles}
 
       {/* Filtered Courses Grid */}
-      <section id="programs" className="py-20 sm:py-24 bg-slate-100/70 rounded-t-[2.5rem] sm:rounded-t-[4rem] scroll-mt-16">
+      <section
+        id="programs"
+        className={`${listFirst ? 'pt-12 sm:pt-14 pb-20 sm:pb-24' : 'py-20 sm:py-24'} bg-slate-100/70 rounded-t-[2.5rem] sm:rounded-t-[4rem] scroll-mt-16`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="space-y-3 max-w-2xl">
@@ -84,6 +96,8 @@ export default function ProgramsSection() {
           </div>
         </div>
       </section>
+
+      {listFirst && tiles}
     </>
   );
 }

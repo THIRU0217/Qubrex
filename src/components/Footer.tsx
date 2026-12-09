@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { Linkedin } from 'lucide-react';
 import { COURSES, STARTING_FEE, type CourseCategory } from '../data/courses';
 import { GUIDES } from '../data/guides';
 import { LANDING_PAGES } from '../data/landingPages';
+import { LINKEDIN_URL } from '../data/social';
 import { NAV_ITEMS } from './Navbar';
 
 const LOGO_SRC = '/assets/qubrex-logo.png';
@@ -64,6 +66,17 @@ export default function Footer() {
               <p className="text-slate-500">Qubrex Puducherry · Mon–Sat, 9:30 AM – 8:00 PM IST</p>
               <p className="text-slate-500">
                 Serving Puducherry, Cuddalore, Villupuram, Chidambaram and nearby towns.
+              </p>
+              <p>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#016FEA] hover:underline"
+                >
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
+                  Qubrex on LinkedIn
+                </a>
               </p>
             </div>
           </div>

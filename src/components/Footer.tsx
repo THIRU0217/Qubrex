@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Linkedin } from 'lucide-react';
+import { Instagram, Linkedin } from 'lucide-react';
 import { COURSES, STARTING_FEE, type CourseCategory } from '../data/courses';
 import { GUIDES } from '../data/guides';
 import { LANDING_PAGES } from '../data/landingPages';
-import { LINKEDIN_URL } from '../data/social';
+import { INSTAGRAM_URL, LINKEDIN_URL } from '../data/social';
 import { NAV_ITEMS } from './Navbar';
 
 const LOGO_SRC = '/assets/qubrex-logo.png';
@@ -67,16 +67,22 @@ export default function Footer() {
               <p className="text-slate-500">
                 Serving Puducherry, Cuddalore, Villupuram, Chidambaram and nearby towns.
               </p>
-              <p>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#016FEA] hover:underline"
-                >
-                  <Linkedin className="w-4 h-4" aria-hidden="true" />
-                  Qubrex on LinkedIn
-                </a>
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {[
+                  { href: LINKEDIN_URL, label: 'Qubrex on LinkedIn', Icon: Linkedin },
+                  { href: INSTAGRAM_URL, label: 'Qubrex on Instagram', Icon: Instagram },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#016FEA] hover:underline"
+                  >
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                    {label}
+                  </a>
+                ))}
               </p>
             </div>
           </div>

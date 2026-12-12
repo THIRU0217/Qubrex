@@ -19,6 +19,7 @@ const SEARCH_GROUPS = [
     links: [
       ...LANDING_PAGES.filter((p) => p.group === 'workshop'),
       ...GUIDES.map((g) => ({ slug: g.slug, footerLabel: g.h1 })),
+      { slug: 'book-consultation', footerLabel: 'Book a 1-on-1 career consultation' },
     ],
   },
 ].map((group) => ({ ...group, links: group.links.map((p) => ({ slug: p.slug, footerLabel: p.footerLabel })) }));

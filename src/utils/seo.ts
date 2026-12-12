@@ -2,6 +2,7 @@ import { getCourseBySlug, type Course } from '../data/courses';
 import { courseDetailFaqs, HOME_FAQS, type Faq } from '../data/faqs';
 import type { Guide } from '../data/guides';
 import type { LandingPage } from '../data/landingPages';
+import { BOOKING_FAQS } from '../data/booking';
 import { WORKSHOP } from '../data/workshop';
 
 export const SITE_URL = 'https://qubrex.in';
@@ -48,9 +49,9 @@ export const NOT_FOUND_SEO: SeoOptions = {
   robots: 'noindex',
 };
 
-export type PageKey = 'programs' | 'why-qubrex' | 'outcomes' | 'contact' | 'blog';
+export type PageKey = 'programs' | 'why-qubrex' | 'outcomes' | 'contact' | 'blog' | 'book-consultation';
 
-export const PAGES: PageKey[] = ['programs', 'why-qubrex', 'outcomes', 'contact', 'blog'];
+export const PAGES: PageKey[] = ['programs', 'why-qubrex', 'outcomes', 'contact', 'blog', 'book-consultation'];
 
 export const PAGE_SEO: Record<PageKey, SeoOptions> = {
   programs: {
@@ -77,6 +78,12 @@ export const PAGE_SEO: Record<PageKey, SeoOptions> = {
     title: 'AI & IT Industry News for Learners | Qubrex Blog',
     description:
       'Short, sourced summaries of AI and IT industry news, from Claude and OpenAI to Indian IT companies, and what each means for learners. Read the latest.',
+  },
+  'book-consultation': {
+    title: 'QUBREX Career Connect – Book Your 1-on-1 Career Consultation',
+    description:
+      'Book a personal 1-on-1 career consultation with the Qubrex founder and mentor team. Pick a live open slot, online or in Puducherry. Students, graduates and job seekers.',
+    jsonLd: getFaqJsonLd(BOOKING_FAQS),
   },
 };
 

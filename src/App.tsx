@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import GuidePage from './pages/GuidePage';
 import LandingPage from './pages/LandingPage';
+import BookingPage from './pages/BookingPage';
 import { GUIDES } from './data/guides';
 import { BlogPage, ContactPage, OutcomesPage, ProgramsPage, WhyQubrexPage } from './pages/SectionPages';
 import { LANDING_PAGES, REDIRECTS } from './data/landingPages';
@@ -23,6 +24,7 @@ export function AppLayout() {
           <Route path="/outcomes" element={<OutcomesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/book-consultation" element={<BookingPage />} />
           {LANDING_PAGES.map((page) => (
             <Route key={page.slug} path={`/${page.slug}`} element={<LandingPage page={page} />} />
           ))}
